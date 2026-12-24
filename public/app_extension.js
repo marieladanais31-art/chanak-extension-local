@@ -46,7 +46,7 @@
     }).join('');
     host.innerHTML = '<div class="rt-wrap"><div class="rt-title">' + T('Elige tu ruta geográfica', 'Choose your geographic route') + '</div><div class="rt-row">' + chips + '</div>' +
       '<div class="rt-row" style="margin-top:12px">' +
-      '<button class="btn ghost rt-act" onclick="elOpenSheet()">🖨️ ' + T('Ficha de evaluación trimestral (30/40/30)', 'Quarterly evaluation sheet (30/40/30)') + '</button>' +
+      '<button class="btn ghost rt-act" onclick="elOpenSheet()">📥 ' + T('Ficha de evaluación mensual (30/40/30)', 'Monthly evaluation sheet (30/40/30)') + '</button>' +
       '<button class="btn ghost rt-act" onclick="elOpenReports()">📎 ' + T('Boletines oficiales (opcional)', 'Official report cards (optional)') + '</button>' +
       (hasToken() ? '<span class="rt-ok">🔗 ' + T('Conectado al SIS', 'Connected to the SIS') + '</span>' : '<span class="rt-warn">' + T('Sin conexión al SIS: las notas se guardan en este dispositivo. Abre el módulo desde el SIS para sincronizar.', 'Not connected to the SIS: grades are kept on this device. Open the module from the SIS to sync.') + '</span>') +
       '</div></div>';
@@ -333,7 +333,8 @@
 
   /* ---------- Ficha de evaluación trimestral (imprimible) ---------- */
   window.elOpenSheet = function () { renderSheet(); showView('sheet'); };
-  window.elSheetQ = function (q) { S.sheetQ = q; renderSheet(); };
+  window.elSheetQ = function (q) { S.sheetQ = q; S.sheetMonth = 'ALL'; renderSheet(); };
+  window.elSheetM = function (m) { S.sheetMonth = m; renderSheet(); };
   function sheetRows(q) {
     var rows = []; Object.keys(U).forEach(function (k) { var r = U[k]; if (r.quarter === q && r.weighted != null) rows.push({ key: k, r: r }); });
     rows.sort(function (a, b) { return a.key < b.key ? -1 : 1; }); return rows;
@@ -360,18 +361,26 @@
       '<td>Reflexión en 1.ª persona + acción concreta de servicio en un ámbito local. <i>Grados 7–12: mínimo 120 palabras (o defensa oral breve).</i></td>' +
       '<td>☐ N1 Inicial (12 pts)<br>☐ N2 En progreso (18 pts)<br>☐ N3 Logrado (24 pts)<br>☐ N4 Ejemplar (30 pts)</td></tr>' +
       '</table>';
-    var sheet = '<div class="ps-head"><div><b>Chanak International Academy</b><br><small>FLDOE #134620 · MSA-CESS Accredited</small></div><div style="text-align:right"><b>Extensión Local · Bloque B (20 %)</b><br><small>Ficha oficial de evaluación (mensual / trimestral)</small></div></div>' +
+    var selMonth = S.sheetMonth || 'ALL';
+    var monthFiltered = selMonth === 'ALL' ? rows : rows.filter(function (x) { return String(x.key).indexOf(selMonth) >= 0; });
+    var trMonth = monthFiltered.map(function (x) { var r = x.r; return '<tr><td>' + esc(rlabel[r.route] || r.route) + '</td><td>' + esc(r.title || x.key) + '</td><td>' + r.k + '</td><td>' + r.e + '</td><td>' + r.l + '</td><td><b>' + r.weighted + '</b></td><td>' + (r.status === 'approved' ? 'Approved' : r.synced ? 'Pending review' : 'Local') + '</td></tr>'; }).join('');
+    var periodTitle = selMonth === 'ALL' ? ('Evaluación mensual / Trimestre ' + q) : ('Evaluación mensual · ' + selMonth + ' (' + q + ')');
+    var sheet = '<div class="ps-head"><div><b>Chanak International Academy</b><br><small>FLDOE #134620 · MSA-CESS Accredited</small></div><div style="text-align:right"><b>Extensión Local · Bloque B (20 %)</b><br><small>Ficha física · ' + periodTitle + '</small></div></div>' +
       '<table class="ps-meta"><tr><td>Estudiante / Student</td><td>' + esc(ST.studentName || '________________________') + '</td><td>ID SIS</td><td>' + esc(ST.studentId ? String(ST.studentId).slice(0, 8) : '________') + '</td></tr>' +
-      '<tr><td>Año escolar / School year</td><td>' + esc(ST.schoolYear || '2026-2027') + '</td><td>Trimestre / Quarter</td><td>' + q + '</td></tr></table>' +
-      '<table class="el-tbl"><tr><th>Ruta / Route</th><th>Unidad / Unit</th><th>Saber territorio<br>/30</th><th>Oficio entregable<br>/40</th><th>Raíz, com. y fe<br>/30</th><th>Total /100</th><th>Estado / Status</th></tr>' + (tr || '<tr><td colspan="7" style="text-align:center">— Aún no hay unidades calificadas en ' + q + ' / No assessed units yet —</td></tr>') + '</table>' +
+      '<tr><td>Año escolar / School year</td><td>' + esc(ST.schoolYear || '2026-2027') + '</td><td>Mes / Trimestre</td><td>' + (selMonth === 'ALL' ? q + ' (todos los meses)' : selMonth + ' · ' + q) + '</td></tr>' +
+      '<tr><td>Entregable mensual</td><td colspan="3">Trabajo manuscrito del mes (hojas físicas o cuaderno · foto o PDF legible) + reflexión en 1.ª persona</td></tr></table>' +
+      '<table class="el-tbl"><tr><th>Ruta / Route</th><th>Entrega mensual / Unit</th><th>Saber territorio<br>/30</th><th>Oficio entregable<br>/40</th><th>Raíz, com. y fe<br>/30</th><th>Total /100</th><th>Estado / Status</th></tr>' + (trMonth || '<tr><td colspan="7" style="text-align:center">— Sin entrega calificada aún para ' + (selMonth === 'ALL' ? q : selMonth) + ' —</td></tr>') + '</table>' +
       rubricDetail +
-      '<p class="ps-sum"><b>Promedio del trimestre / Quarter average:</b> ' + (g[q].grade != null ? g[q].grade + ' / 100 (' + C.letter(g[q].grade) + ')' : '—') + ' · <b>Dominio (Mastery) ≥ ' + C.MASTERY + ' %</b> (si es &lt; 80 %, segunda oportunidad con retroalimentación). Este bloque representa el 20 % del modelo 60/20/20.</p>' +
+      '<p class="ps-sum"><b>Promedio:</b> ' + (g[q].grade != null ? g[q].grade + ' / 100 (' + C.letter(g[q].grade) + ')' : '—') + ' · <b>Dominio (Mastery) ≥ ' + C.MASTERY + ' %</b> (si es &lt; 80 %, segunda oportunidad con retroalimentación). Este bloque representa el 20 % del modelo 60/20/20.</p>' +
       (reps.length ? '<p class="ps-sum"><b>Boletín oficial adjunto (respaldo aparte, no sustituye la rúbrica 30/40/30):</b> ' + reps.map(function (r) { return esc(r.school_name || '—') + (r.school_grade != null ? ' (' + esc(r.school_grade) + '/100)' : '') + ' — ' + esc(r.file_name || ''); }).join('; ') + '</p>' : '') +
-      '<p class="ps-note">Evaluación interna unificada de Extensión Local: <b>30 / 40 / 30</b>. Las notas «Pending review» no son oficiales hasta su aprobación en el SIS. · <i>Chanak International Academy · FLDOE #134620 · MSA-CESS Accredited.</i></p>' +
+      '<p class="ps-note">Evaluación mensual unificada de Extensión Local: <b>30 / 40 / 30</b>. Cada mes se entrega un trabajo manuscrito y se sustenta con evidencia física y reflexión. Las notas «Pending review» se confirman al aprobarse en el SIS. · <i>Chanak International Academy · FLDOE #134620 · MSA-CESS Accredited.</i></p>' +
       '<div class="ps-sign"><div>Estudiante / Student<hr></div><div>Supervisor o padre / Supervisor or parent<hr></div><div>Coordinación académica / Academic coordination<hr></div></div><p class="ps-foot">Fecha / Date: ____ / ____ / ________</p>';
+    var qMonths = { Q1: ['Oct', 'Nov', 'Dic'], Q2: ['Feb', 'Mar', 'Abr'], Q3: ['May', 'Jun', 'Jul'] }[q] || ['Oct', 'Nov', 'Dic'];
+    var monthBar = '<div class="rt-row" style="margin-top:8px"><button class="rt-seg ' + (selMonth === 'ALL' ? 'on' : '') + '" onclick="elSheetM(\'ALL\')">' + T('Todo ' + q, 'All ' + q) + '</button>' + qMonths.map(function (m) { return '<button class="rt-seg ' + (selMonth === m ? 'on' : '') + '" onclick="elSheetM(\'' + m + '\')">' + m + '</button>'; }).join('') + '</div>';
     $('print-sheet').innerHTML = sheet;
-    $('view-sheet').innerHTML = '<div class="wrap"><button class="back" onclick="showView(\'home\')">' + T('← Volver al inicio', '← Back to home') + '</button><div class="page-head"><h2>' + T('Ficha de evaluación trimestral', 'Quarterly evaluation sheet') + '</h2><p>' + T('Formato formal para auditorías académicas. Elige el trimestre e imprime o guarda en PDF.', 'Formal format for academic audits. Choose the quarter and print or save as PDF.') + '</p></div>' +
-      '<div class="rt-row">' + C.QUARTERS.map(function (x) { return '<button class="rt-seg ' + (q === x ? 'on' : '') + '" onclick="elSheetQ(\'' + x + '\')">' + x + '</button>'; }).join('') + '<button class="btn primary" onclick="window.print()">🖨️ ' + T('Imprimir / guardar PDF', 'Print / save as PDF') + '</button></div>' +
+    $('view-sheet').innerHTML = '<div class="wrap"><button class="back" onclick="showView(\'home\')">' + T('← Volver al inicio', '← Back to home') + '</button><div class="page-head"><h2>' + T('Ficha de evaluación mensual', 'Monthly evaluation sheet') + '</h2><p>' + T('Cada mes se entrega un trabajo manuscrito. Elige el trimestre o mes y descarga la ficha física en PDF/A4.', 'Each month includes a handwritten deliverable. Choose the term or month and download the printable A4 PDF sheet.') + '</p></div>' +
+      '<div class="rt-row">' + C.QUARTERS.map(function (x) { return '<button class="rt-seg ' + (q === x ? 'on' : '') + '" onclick="elSheetQ(\'' + x + '\')">' + x + '</button>'; }).join('') + '<button class="btn primary" onclick="window.print()">📥 ' + T('Descargar ficha física (PDF / A4)', 'Download printable sheet (PDF / A4)') + '</button><a class="btn ghost" href="https://chanak-lms-portal.vercel.app/" target="_blank" rel="noopener noreferrer">🔗 ' + T('Ir al portal LMS', 'Open LMS Portal') + '</a></div>' +
+      monthBar +
       '<div class="ps-preview">' + sheet + '</div></div>';
   }
 
