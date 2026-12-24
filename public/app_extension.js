@@ -44,12 +44,10 @@
       var r = C.ROUTES[id];
       return '<button class="rt-chip ' + (S.route === id ? 'on' : '') + '" onclick="elOpenRoute(\'' + id + '\')"><span>' + r.flag + '</span> ' + esc(Lb(r.label)) + '</button>';
     }).join('');
-    var m = ['homeschool', 'dual'].map(function (id) { return '<button class="rt-seg ' + (S.mode === id ? 'on' : '') + '" onclick="elSetMode(\'' + id + '\')">' + (id === 'homeschool' ? T('A · Homeschool guiado', 'A · Guided Homeschool') : T('B · Dual Diploma / colegio local', 'B · Dual Diploma / local school')) + '</button>'; }).join('');
-    host.innerHTML = '<div class="rt-wrap"><div class="rt-title">' + T('1. Elige tu ruta geográfica', '1. Choose your geographic route') + '</div><div class="rt-row">' + chips + '</div>' +
-      '<div class="rt-title" style="margin-top:12px">' + T('2. Modalidad de evaluación', '2. Evaluation mode') + '</div><div class="rt-row">' + m + '</div>' +
-      '<div class="rt-row" style="margin-top:10px">' +
-      '<button class="btn ghost rt-act" onclick="elOpenSheet()">🖨️ ' + T('Ficha de evaluación trimestral', 'Quarterly evaluation sheet') + '</button>' +
-      (S.mode === 'dual' ? '<button class="btn ghost rt-act" onclick="elOpenReports()">📎 ' + T('Boletines del colegio', 'School report cards') + '</button>' : '') +
+    host.innerHTML = '<div class="rt-wrap"><div class="rt-title">' + T('Elige tu ruta geográfica', 'Choose your geographic route') + '</div><div class="rt-row">' + chips + '</div>' +
+      '<div class="rt-row" style="margin-top:12px">' +
+      '<button class="btn ghost rt-act" onclick="elOpenSheet()">🖨️ ' + T('Ficha de evaluación trimestral (30/40/30)', 'Quarterly evaluation sheet (30/40/30)') + '</button>' +
+      '<button class="btn ghost rt-act" onclick="elOpenReports()">📎 ' + T('Boletines oficiales (opcional)', 'Official report cards (optional)') + '</button>' +
       (hasToken() ? '<span class="rt-ok">🔗 ' + T('Conectado al SIS', 'Connected to the SIS') + '</span>' : '<span class="rt-warn">' + T('Sin conexión al SIS: las notas se guardan en este dispositivo. Abre el módulo desde el SIS para sincronizar.', 'Not connected to the SIS: grades are kept on this device. Open the module from the SIS to sync.') + '</span>') +
       '</div></div>';
   }
