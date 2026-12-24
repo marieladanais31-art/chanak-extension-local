@@ -18,15 +18,38 @@
     try { if (typeof PROG !== 'undefined') n += Math.floor((PROG.coins || 0) / 4); } catch (e) {}
     return n;
   }
+  function stageLabelOf(g) {
+    if (g == null) return T('Extensión Local', 'Local Extension');
+    if (g <= 2) return T('Seeds · Semillas (K–2)', 'Seeds (K–2)');
+    if (g <= 5) return T('Sprouts · Brotes (3–5)', 'Sprouts (3–5)');
+    if (g <= 8) return T('Pathfinders (6–8)', 'Pathfinders (6–8)');
+    if (g === 9) return 'Foundation (9.º)';
+    if (g === 10) return 'Explorer (10.º)';
+    if (g === 11) return 'Builder (11.º)';
+    return 'Launch (12.º)';
+  }
+  function trustLevelOf(coins) {
+    var c = Math.max(0, Number(coins) || 0);
+    if (c >= 200) return { name: T('Embajador', 'Ambassador'), icon: '🏆', pct: 100, toNext: 0, nextName: '' };
+    if (c >= 80) return { name: T('Mayordomo', 'Steward'), icon: '🧭', pct: Math.min(100, Math.round(((c - 80) / 120) * 100)), toNext: 200 - c, nextName: T('Embajador', 'Ambassador') };
+    return { name: T('Sembrador', 'Sower'), icon: '🌱', pct: Math.min(100, Math.round((c / 80) * 100)), toNext: 80 - c, nextName: T('Mayordomo', 'Steward') };
+  }
   function hud() {
-    var lv = C.kidLevel(xp()), rawAv = AVATARS[Number(lsGet('chanak_el_avatar', 0)) % AVATARS.length];
+    var coins = 0;
+    try { if (typeof PROG !== 'undefined') coins = Number(PROG.coins || 0); } catch (e) {}
+    var tl = trustLevelOf(coins);
+    var stage = stageLabelOf(S.grade);
+    var rawAv = AVATARS[Number(lsGet('chanak_el_avatar', 0)) % AVATARS.length];
     var avHtml = rawAv === 'daniel'
       ? '<img src="daniel-mascot.jpg" alt="Daniel · Chanak" class="kd-daniel-img">'
       : rawAv;
-    var name = (window.STATE && STATE.studentName) || T('Explorador', 'Explorer');
+    var name = (window.STATE && STATE.studentName) || T('Estudiante', 'Student');
     var stars = Object.keys(U).reduce(function (n, k) { return n + C.starsOf(U[k].weighted); }, 0);
-    return '<div class="kd-hud"><button class="kd-avatar" onclick="ELKid.avatar()" aria-label="' + T('Cambiar personaje', 'Change character') + '">' + avHtml + '</button><div class="kd-hud-main"><p class="kd-name">' + esc(name) + ' · ' + lv.level.icon + ' ' + T('Nivel', 'Level') + ' ' + (lv.index + 1) + ': ' + T(lv.level.es, lv.level.en) + '</p>' +
-      '<div class="kd-xp"><i style="width:' + lv.pct + '%"></i></div><p class="kd-sub">' + (lv.toNext ? T('Te faltan ' + lv.toNext + ' XP para subir de nivel', lv.toNext + ' XP to level up') : T('¡Nivel máximo! 🏆', 'Max level! 🏆')) + '</p></div><div class="kd-stats"><span title="' + T('Estrellas', 'Stars') + '">⭐ ' + stars + '</span><span title="XP">⚡ ' + xp() + '</span></div></div>';
+    var subTxt = tl.toNext > 0
+      ? T('Te faltan ' + tl.toNext + ' coins para ' + tl.nextName + ' · Saldo local (se envía al SIS al completar unidades)', tl.toNext + ' coins to ' + tl.nextName + ' · Local balance (syncs to SIS on completion)')
+      : T('¡Nivel máximo de confianza alcanzado! · Saldo local', 'Max trust level reached! · Local balance');
+    return '<div class="kd-hud"><button class="kd-avatar" onclick="ELKid.avatar()" aria-label="' + T('Cambiar personaje', 'Change character') + '">' + avHtml + '</button><div class="kd-hud-main"><p class="kd-name">' + esc(name) + ' · ' + esc(stage) + ' · ' + tl.icon + ' ' + tl.name + '</p>' +
+      '<div class="kd-xp"><i style="width:' + tl.pct + '%"></i></div><p class="kd-sub">' + subTxt + '</p></div><div class="kd-stats"><span title="' + T('Estrellas', 'Stars') + '">⭐ ' + stars + '</span><span title="ChanakCoins">🪙 ' + coins + '</span></div></div>';
   }
   K.avatar = function () { lsSet('chanak_el_avatar', String((Number(lsGet('chanak_el_avatar', 0)) + 1) % AVATARS.length)); K.paint(); };
   K.hudHtml = hud;
