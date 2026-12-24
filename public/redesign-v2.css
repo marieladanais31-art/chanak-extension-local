@@ -1,121 +1,335 @@
 /* ═══════════════════════════════════════════════════════════════════════════
- * Chanak Extensión Local — Rediseño visual v2 (aditivo)
- * Mejora encabezado, logo, tipografía y tarjetas sin romper @media print,
- * ni ocultar ninguna lección, cápsula, quiz, MEDUCA o conexión al SIS.
+ * Chanak Extensión Local — REDISEÑO COMPLETO v3 (Above & Below the Fold)
+ * Moderniza TODA la app: Header, XP HUD, Selector de ruta, Hero, Buscador,
+ * Tarjetas de grado, Meses, Lecciones, Cápsulas, Rúbrica y Atlas Interactivo.
+ * NO borra contenido, NO altera @media print, NO toca XP/coins/SIS.
  * ═══════════════════════════════════════════════════════════════════════════ */
 
 :root {
-  --ch-bg: #FAF7F2;
+  --ch-bg: #F6F3EC;
   --ch-surface: #FFFFFF;
-  --ch-soft: #F4EFE6;
-  --ch-ink: #16212E;
+  --ch-soft: #EFEAE0;
+  --ch-ink: #0F172A;
   --ch-muted: #526071;
-  --ch-border: #E6DFD2;
+  --ch-border: #E5DED0;
   --ch-teal: #0F766E;
   --ch-teal-dark: #0B5B55;
-  --ch-teal-soft: #E5F5F3;
-  --ch-gold: #B45309;
+  --ch-teal-soft: #E3F4F1;
+  --ch-gold: #D97706;
+  --ch-gold-deep: #B45309;
   --ch-gold-soft: #FEF3C7;
-  --ch-navy: #12284B;
-  --ch-shadow: 0 12px 32px rgba(18, 40, 75, 0.07), 0 2px 8px rgba(18, 40, 75, 0.04);
+  --ch-navy: #0F2547;
+  --ch-navy-2: #163664;
+  --ch-violet: #6D28D9;
+  --ch-shadow-sm: 0 4px 14px rgba(15, 37, 71, 0.06);
+  --ch-shadow-lg: 0 20px 44px rgba(15, 37, 71, 0.14), 0 4px 12px rgba(15, 37, 71, 0.06);
+  --ch-shadow-card: 0 10px 28px rgba(15, 37, 71, 0.07), 0 2px 6px rgba(15, 37, 71, 0.04);
 }
 
-body {
-  background: var(--ch-bg);
+html, body {
+  background:
+    radial-gradient(900px 420px at 8% -4%, rgba(15, 118, 110, 0.10), transparent 60%),
+    radial-gradient(760px 380px at 94% 2%, rgba(217, 119, 6, 0.10), transparent 60%),
+    var(--ch-bg) !important;
   color: var(--ch-ink);
 }
 
-/* ── Encabezado más grande, moderno y con logo Chanak protagonista ── */
+.wrap { max-width: 1200px !important; padding: 0 22px !important; }
+
+/* ══ 1. HEADER MODERNO GRANDE CON LOGO REAL CHANAK ══ */
 header.top {
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(12px);
-  border-bottom: 1.5px solid var(--ch-border);
-  box-shadow: 0 4px 20px rgba(18, 40, 75, 0.05);
+  background: rgba(255, 255, 255, 0.88) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(15, 37, 71, 0.08) !important;
+  box-shadow: 0 8px 28px rgba(15, 37, 71, 0.06);
 }
 
 .top-inner {
-  max-width: 1180px;
-  padding: 16px 24px;
-  gap: 18px;
+  max-width: 1200px !important;
+  padding: 14px 22px !important;
+  gap: 16px !important;
 }
 
-.crest,
-.crest img,
+.brand-logo,
 header.top img[src*="logo-chanak"] {
-  width: 58px !important;
-  height: 58px !important;
-  max-height: 58px !important;
+  width: 60px !important;
+  height: 60px !important;
+  max-height: 60px !important;
   object-fit: contain;
-  border-radius: 14px;
+  border-radius: 16px;
   background: #fff;
   padding: 4px;
-  border: 1px solid var(--ch-border);
-  box-shadow: 0 4px 12px rgba(18, 40, 75, 0.08);
+  border: 1.5px solid var(--ch-border);
+  box-shadow: 0 6px 16px rgba(15, 37, 71, 0.10);
 }
 
 .brand h1 {
-  font-size: clamp(20px, 2.3vw, 26px) !important;
-  color: var(--ch-navy);
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+  font-size: clamp(21px, 2.5vw, 28px) !important;
+  font-weight: 700 !important;
+  color: var(--ch-navy) !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.08 !important;
 }
 
 .brand p {
+  font-size: 11.5px !important;
+  font-weight: 800 !important;
+  color: var(--ch-teal) !important;
+  letter-spacing: 0.12em !important;
+  margin-top: 3px !important;
+}
+
+.badge {
+  border-radius: 999px !important;
+  padding: 7px 13px !important;
   font-size: 12px !important;
   font-weight: 700 !important;
+}
+
+.badge.gold {
+  background: linear-gradient(135deg, #FEF3C7, #FDE68A) !important;
+  color: #92400E !important;
+  border: 1px solid #F59E0B !important;
+}
+
+.coins {
+  border-radius: 999px !important;
+  padding: 7px 14px !important;
+  border: 1.5px solid #FCD34D !important;
+  background: #FFFBEB !important;
+  color: #92400E !important;
+  font-size: 13.5px !important;
+  box-shadow: 0 3px 10px rgba(217, 119, 6, 0.14);
+}
+
+/* ══ 2. BARRA DE EXPLORADOR / XP MODERNA (ABOVE THE FOLD) ══ */
+.view { padding: 20px 0 72px !important; }
+
+.kd-hud {
+  background: linear-gradient(125deg, #0F2547 0%, #12365E 55%, #0F766E 100%) !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 22px !important;
+  padding: 16px 20px !important;
+  margin: 12px 0 !important;
+  box-shadow: var(--ch-shadow-lg) !important;
+}
+
+.kd-avatar {
+  width: 58px !important;
+  height: 58px !important;
+  border: 3px solid #FBBF24 !important;
+  background: rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+.kd-name { color: #FFFFFF !important; font-size: 16px !important; }
+.kd-sub { color: rgba(255, 255, 255, 0.80) !important; font-weight: 600; }
+.kd-xp {
+  height: 12px !important;
+  background: rgba(255, 255, 255, 0.20) !important;
+}
+.kd-xp i {
+  background: linear-gradient(90deg, #FDE047, #F59E0B) !important;
+  box-shadow: 0 0 12px rgba(251, 191, 36, 0.55);
+}
+.kd-stats {
+  color: #FFFFFF !important;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  padding: 8px 14px;
+  border-radius: 14px;
+}
+
+/* ══ 3. PANEL DE RUTA / MODALIDAD COMPACTO Y ELEGANTE ══ */
+.rt-wrap {
+  background: rgba(255, 255, 255, 0.90) !important;
+  backdrop-filter: blur(10px);
+  border: 1.5px solid var(--ch-border) !important;
+  border-radius: 20px !important;
+  padding: 16px 18px !important;
+  margin: 12px 0 18px !important;
+  box-shadow: var(--ch-shadow-card) !important;
+}
+
+.rt-title {
   color: var(--ch-teal) !important;
-  letter-spacing: 0.08em !important;
-  margin-top: 2px;
+  font-size: 11px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.10em !important;
+  margin-bottom: 7px !important;
 }
 
-.wrap {
-  max-width: 1180px;
+.rt-chip, .rt-seg {
+  border: 1.5px solid var(--ch-border) !important;
+  background: #FAF8F4 !important;
+  color: var(--ch-ink) !important;
+  border-radius: 999px !important;
+  padding: 9px 15px !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  transition: all 0.16s ease !important;
 }
 
-/* ── Hero modernizado ── */
+.rt-chip:hover, .rt-seg:hover {
+  border-color: var(--ch-teal) !important;
+  background: var(--ch-teal-soft) !important;
+  transform: translateY(-1px);
+}
+
+.rt-chip.on, .rt-seg.on {
+  background: linear-gradient(135deg, #0F766E, #0B5B55) !important;
+  border-color: #0B5B55 !important;
+  color: #fff !important;
+  box-shadow: 0 6px 14px rgba(15, 118, 110, 0.25);
+}
+
+.rt-ok {
+  background: #DCFCE7;
+  color: #166534 !important;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #86EFAC;
+}
+
+/* ══ 4. HERO PRINCIPAL TRANSFORMADO EN BANNER PREMIUM ══ */
 .hero {
-  padding: 36px 0 10px;
+  background: linear-gradient(130deg, #0F766E 0%, #115E59 48%, #0F2547 100%);
+  color: #fff;
+  border-radius: 28px;
+  padding: 36px 28px 34px !important;
+  margin: 6px 0 22px;
+  box-shadow: var(--ch-shadow-lg);
+  position: relative;
+  overflow: hidden;
 }
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(460px 220px at 88% 12%, rgba(251, 191, 36, 0.22), transparent 65%),
+    radial-gradient(380px 200px at 10% 90%, rgba(45, 212, 191, 0.22), transparent 65%);
+  pointer-events: none;
+}
+
+.hero > * { position: relative; z-index: 1; }
 
 .hero .eyebrow {
-  color: var(--ch-teal);
-  background: var(--ch-teal-soft);
-  display: inline-block;
-  padding: 6px 14px;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  color: #FDE68A !important;
+  padding: 6px 16px;
   border-radius: 999px;
+  display: inline-block;
   font-size: 11px;
   font-weight: 800;
-  letter-spacing: 0.14em;
-  border: 1px solid #B8DDD9;
+  letter-spacing: 0.16em;
+  margin-bottom: 14px;
 }
 
 .hero h2 {
-  color: var(--ch-navy);
-  font-size: clamp(32px, 5vw, 52px);
+  color: #FFFFFF !important;
+  font-size: clamp(30px, 4.8vw, 48px) !important;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px !important;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.18);
 }
 
-.gcard,
-.mcard,
-.tip-card {
-  border-radius: 18px;
-  border-color: var(--ch-border);
-  box-shadow: 0 4px 14px rgba(18, 40, 75, 0.04);
+.hero .lead {
+  color: rgba(255, 255, 255, 0.90) !important;
+  font-size: 16.5px !important;
+  max-width: 700px !important;
 }
 
-.gcard:hover,
-.mcard:hover {
-  border-color: var(--ch-teal);
-  box-shadow: var(--ch-shadow);
+.search-bar {
+  max-width: 620px !important;
+  margin: 22px auto 0 !important;
 }
 
-/* ── ATLAS INTERACTIVO (independiente del grado) ── */
+.search-bar input {
+  border: 2px solid rgba(255, 255, 255, 0.35) !important;
+  border-radius: 16px !important;
+  padding: 15px 20px !important;
+  font-size: 15.5px !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+.search-bar input:focus {
+  border-color: #FBBF24 !important;
+  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.30), 0 12px 28px rgba(0, 0, 0, 0.22);
+}
+
+/* ══ 5. TARJETAS DE GRADO, MES, SEMANA Y LECCIONES ══ */
+.section-label h3 {
+  font-size: 24px !important;
+  color: var(--ch-navy) !important;
+}
+
+.gcard, .gcard.kd-card {
+  background: #FFFFFF !important;
+  border: 1.5px solid var(--ch-border) !important;
+  border-top: 5px solid var(--ch-teal) !important;
+  border-radius: 20px !important;
+  padding: 22px !important;
+  box-shadow: var(--ch-shadow-card) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+
+.gcard:hover, .gcard.kd-card:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: var(--ch-shadow-lg) !important;
+  border-color: var(--ch-teal) !important;
+}
+
+.mcard, .wcard {
+  border-radius: 18px !important;
+  border: 1.5px solid var(--ch-border) !important;
+  box-shadow: var(--ch-shadow-sm) !important;
+}
+
+.mcard:hover, .wcard:hover {
+  border-color: var(--ch-teal) !important;
+  box-shadow: var(--ch-shadow-card) !important;
+  transform: translateY(-3px) !important;
+}
+
+.lhead {
+  background: linear-gradient(130deg, #0F2547 0%, #0F766E 100%) !important;
+  border-radius: 24px !important;
+  padding: 30px !important;
+  box-shadow: var(--ch-shadow-lg) !important;
+}
+
+.taskbox {
+  background: linear-gradient(180deg, #FFFBEB, #FEF3C7) !important;
+  border: 1.5px solid #F59E0B !important;
+  border-radius: 22px !important;
+  box-shadow: var(--ch-shadow-sm);
+}
+
+.btn.primary {
+  background: linear-gradient(135deg, #0F766E, #0B5B55) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 6px 16px rgba(15, 118, 110, 0.26);
+}
+
+.btn.primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+/* ══ 6. ATLAS INTERACTIVO (independiente del grado) ══ */
 .atlas-shell {
-  margin: 26px auto 8px;
+  margin: 18px auto 14px;
   background: var(--ch-surface);
   border: 1.5px solid var(--ch-border);
   border-radius: 24px;
   padding: 22px;
-  box-shadow: var(--ch-shadow);
+  box-shadow: var(--ch-shadow-card);
 }
 
 .atlas-head {
@@ -140,17 +354,8 @@ header.top img[src*="logo-chanak"] {
   margin-bottom: 6px;
 }
 
-.atlas-head h3 {
-  font-size: clamp(22px, 3vw, 28px);
-  color: var(--ch-navy);
-  margin: 0;
-}
-
-.atlas-head p {
-  font-size: 13px;
-  color: var(--ch-muted);
-  margin-top: 4px;
-}
+.atlas-head h3 { font-size: clamp(22px, 3vw, 28px); color: var(--ch-navy); margin: 0; }
+.atlas-head p { font-size: 13px; color: var(--ch-muted); margin-top: 4px; }
 
 .atlas-countries {
   display: grid;
@@ -158,259 +363,82 @@ header.top img[src*="logo-chanak"] {
   gap: 8px;
   margin-bottom: 14px;
 }
-
-@media (max-width: 900px) {
-  .atlas-countries { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-@media (max-width: 520px) {
-  .atlas-countries { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
+@media (max-width: 900px) { .atlas-countries { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .atlas-countries { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
 .atlas-cbtn {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  padding: 10px 12px;
-  border-radius: 14px;
-  border: 1.5px solid var(--ch-border);
-  background: var(--ch-bg);
-  cursor: pointer;
-  text-align: left;
-  font-family: inherit;
-  transition: all 0.16s ease;
+  display: flex; align-items: center; gap: 9px; padding: 10px 12px;
+  border-radius: 14px; border: 1.5px solid var(--ch-border);
+  background: var(--ch-bg); cursor: pointer; text-align: left;
+  font-family: inherit; transition: all 0.16s ease;
 }
-
-.atlas-cbtn:hover { border-color: var(--ch-teal); transform: translateY(-1px); }
+.atlas-cbtn:hover { border-color: var(--ch-teal); transform: translateY(-2px); }
 .atlas-cbtn.active {
-  border-color: var(--ch-teal);
-  background: var(--ch-teal-soft);
-  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.12);
+  border-color: var(--ch-teal); background: var(--ch-teal-soft);
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
 }
-
 .atlas-cflag { font-size: 22px; line-height: 1; }
 .atlas-cname { display: block; font-size: 13px; font-weight: 800; color: var(--ch-ink); }
 .atlas-csub { display: block; font-size: 11px; font-weight: 600; color: var(--ch-muted); }
 .atlas-csub.ok { color: #15803D; }
 
-.atlas-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-
+.atlas-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
 .atlas-tab {
-  border: 1.5px solid var(--ch-border);
-  background: var(--ch-soft);
-  color: var(--ch-ink);
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  padding: 9px 16px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: 0.15s ease;
+  border: 1.5px solid var(--ch-border); background: var(--ch-soft); color: var(--ch-ink);
+  font-family: inherit; font-size: 13px; font-weight: 700; padding: 9px 16px;
+  border-radius: 999px; cursor: pointer; transition: 0.15s ease;
 }
+.atlas-tab.active { background: var(--ch-teal); color: #fff; border-color: var(--ch-teal); }
 
-.atlas-tab.active {
-  background: var(--ch-teal);
-  color: #fff;
-  border-color: var(--ch-teal);
-}
-
-.atlas-map-grid {
-  display: grid;
-  grid-template-columns: 1.65fr 1fr;
-  gap: 16px;
-  align-items: stretch;
-}
-
-@media (max-width: 860px) {
-  .atlas-map-grid { grid-template-columns: 1fr; }
-}
+.atlas-map-grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 16px; align-items: stretch; }
+@media (max-width: 860px) { .atlas-map-grid { grid-template-columns: 1fr; } }
 
 .atlas-canvas {
   background: linear-gradient(180deg, #EAF6F4 0%, #D8EEEC 100%);
-  border: 1.5px solid #B8DDD9;
-  border-radius: 18px;
-  padding: 12px;
+  border: 1.5px solid #B8DDD9; border-radius: 18px; padding: 12px;
 }
-
 .atlas-canvas-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  font-weight: 800;
-  color: #115E59;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 6px;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 800; color: #115E59;
+  text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 6px;
 }
-
-.atlas-pill {
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid #99CBC5;
-  padding: 2px 10px;
-  border-radius: 999px;
-  color: #0F766E;
-}
-
-.atlas-canvas svg {
-  width: 100%;
-  max-height: 360px;
-  display: block;
-}
-
-.atlas-poly {
-  cursor: pointer;
-  stroke: #fff;
-  stroke-width: 1.8;
-  stroke-linejoin: round;
-  transition: all 0.15s ease;
-}
-
+.atlas-pill { background: rgba(255,255,255,0.92); border: 1px solid #99CBC5; padding: 2px 10px; border-radius: 999px; color: #0F766E; }
+.atlas-canvas svg { width: 100%; max-height: 360px; display: block; }
+.atlas-poly { cursor: pointer; stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; transition: all 0.15s ease; }
 .atlas-poly:hover { filter: brightness(0.92); stroke: #B45309; stroke-width: 2.5; }
 .atlas-poly.active { fill: #B45309 !important; stroke: #78350F; stroke-width: 2.5; }
-
-.atlas-lbl {
-  pointer-events: none;
-  font-weight: 800;
-  fill: #0F2928;
-  paint-order: stroke;
-  stroke: #fff;
-  stroke-width: 2.4px;
-  text-anchor: middle;
-}
-
+.atlas-lbl { pointer-events: none; font-weight: 800; fill: #0F2928; paint-order: stroke; stroke: #fff; stroke-width: 2.4px; text-anchor: middle; }
 .atlas-lbl.active { fill: #fff; stroke: #78350F; }
-
-.atlas-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
-}
-
-.atlas-chip {
-  font-family: inherit;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid #99CBC5;
-  background: #fff;
-  color: #16212E;
-  cursor: pointer;
-}
-
-.atlas-chip.active {
-  background: #B45309;
-  border-color: #78350F;
-  color: #fff;
-}
+.atlas-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.atlas-chip { font-family: inherit; font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid #99CBC5; background: #fff; color: #16212E; cursor: pointer; }
+.atlas-chip.active { background: #B45309; border-color: #78350F; color: #fff; }
 
 .atlas-info {
-  background: var(--ch-bg);
-  border: 1.5px solid var(--ch-border);
-  border-radius: 18px;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
+  background: var(--ch-bg); border: 1.5px solid var(--ch-border); border-radius: 18px;
+  padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
 }
-
-.atlas-info h4 {
-  font-size: 22px;
-  color: var(--ch-navy);
-  margin: 6px 0;
-}
-
-.atlas-card-box {
-  background: #fff;
-  border: 1px solid var(--ch-border);
-  border-radius: 12px;
-  padding: 12px;
-  font-size: 13px;
-  color: var(--ch-muted);
-  display: grid;
-  gap: 6px;
-}
-
+.atlas-info h4 { font-size: 22px; color: var(--ch-navy); margin: 6px 0; }
+.atlas-card-box { background: #fff; border: 1px solid var(--ch-border); border-radius: 12px; padding: 12px; font-size: 13px; color: var(--ch-muted); display: grid; gap: 6px; }
 .atlas-card-box strong { color: var(--ch-teal); }
 
-.atlas-portraits {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-
-@media (max-width: 820px) {
-  .atlas-portraits { grid-template-columns: 1fr; }
-}
-
-.atlas-pcard {
-  background: var(--ch-bg);
-  border: 1.5px solid var(--ch-border);
-  border-radius: 18px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-.atlas-pimg {
-  aspect-ratio: 4 / 3;
-  background: linear-gradient(135deg, rgba(15,118,110,0.08), rgba(180,83,9,0.12));
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-}
-
-.atlas-pimg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-}
-
+.atlas-portraits { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 820px) { .atlas-portraits { grid-template-columns: 1fr; } }
+.atlas-pcard { background: var(--ch-bg); border: 1.5px solid var(--ch-border); border-radius: 18px; overflow: hidden; display: flex; flex-direction: column; }
+.atlas-pimg { aspect-ratio: 4 / 3; background: linear-gradient(135deg, rgba(15,118,110,0.08), rgba(180,83,9,0.12)); overflow: hidden; display: grid; place-items: center; }
+.atlas-pimg img { width: 100%; height: 100%; object-fit: cover; object-position: top center; }
 .atlas-pbody { padding: 14px; display: grid; gap: 4px; }
-.atlas-pera { font-size: 11px; font-weight: 800; color: var(--ch-gold); text-transform: uppercase; letter-spacing: 0.05em; }
+.atlas-pera { font-size: 11px; font-weight: 800; color: var(--ch-gold-deep); text-transform: uppercase; letter-spacing: 0.05em; }
 .atlas-pbody h4 { font-size: 18px; color: var(--ch-navy); margin: 0; }
 .atlas-pbody p { font-size: 13px; color: var(--ch-muted); margin: 0; }
 
-.atlas-rubric-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-@media (max-width: 820px) {
-  .atlas-rubric-grid { grid-template-columns: 1fr; }
-}
-
-.atlas-rcard {
-  background: var(--ch-bg);
-  border: 1.5px solid var(--ch-border);
-  border-radius: 16px;
-  padding: 16px;
-}
-
-.atlas-rweight {
-  display: inline-block;
-  background: var(--ch-teal);
-  color: #fff;
-  font-size: 12px;
-  font-weight: 800;
-  padding: 3px 10px;
-  border-radius: 999px;
-  margin-bottom: 8px;
-}
-
+.atlas-rubric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 820px) { .atlas-rubric-grid { grid-template-columns: 1fr; } }
+.atlas-rcard { background: var(--ch-bg); border: 1.5px solid var(--ch-border); border-radius: 16px; padding: 16px; }
+.atlas-rweight { display: inline-block; background: var(--ch-teal); color: #fff; font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
 .atlas-rcard h4 { font-size: 17px; color: var(--ch-navy); margin-bottom: 6px; }
 .atlas-rcard p { font-size: 13px; color: var(--ch-muted); }
 
 @media print {
   .atlas-shell { display: none !important; }
+  html, body { background: #fff !important; }
 }
