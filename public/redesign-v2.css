@@ -117,11 +117,22 @@ header.top img[src*="logo-chanak"] {
 }
 
 .kd-avatar {
-  width: 58px !important;
-  height: 58px !important;
+  width: 62px !important;
+  height: 62px !important;
   border: 3px solid #FBBF24 !important;
-  background: rgba(255, 255, 255, 0.16) !important;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  background: #FFFFFF !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  display: grid !important;
+  place-items: center !important;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
+}
+.kd-daniel-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
 }
 
 .kd-name { color: #FFFFFF !important; font-size: 16px !important; }
@@ -359,12 +370,47 @@ header.top img[src*="logo-chanak"] {
 
 .atlas-countries {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   gap: 8px;
   margin-bottom: 14px;
 }
-@media (max-width: 900px) { .atlas-countries { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 520px) { .atlas-countries { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.atlas-why-banner {
+  background: linear-gradient(135deg, #FEF3C7 0%, #FFFBEB 100%);
+  border: 1.5px solid #F59E0B;
+  border-left: 5px solid #B45309;
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 14px;
+  font-size: 13.5px;
+  color: #451A03;
+  line-height: 1.55;
+}
+.atlas-why-banner strong { color: #78350F; }
+.atlas-spheres {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+.atlas-sphere {
+  background: var(--ch-bg);
+  border: 1.5px solid var(--ch-border);
+  border-top: 4px solid var(--ch-teal);
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+.atlas-sphere .am-code {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #0F766E;
+  background: #E3F4F1;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 4px;
+}
+.atlas-sphere h5 { font-size: 15px; color: var(--ch-navy); margin: 2px 0 4px; }
+.atlas-sphere p { font-size: 12px; color: var(--ch-muted); margin: 0; }
 
 .atlas-cbtn {
   display: flex; align-items: center; gap: 9px; padding: 10px 12px;

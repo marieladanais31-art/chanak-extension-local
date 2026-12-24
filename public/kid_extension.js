@@ -2,7 +2,7 @@
    Usa los mismos cálculos y envíos que el resto de la app (30/40/30); solo cambia la presentación. */
 (function () {
   var U0 = window.ELUI, C = window.ELCore, S = U0.S, U = U0.U, T = U0.T, esc = U0.esc;
-  var AVATARS = ['🦊', '🐼', '🦁', '🐯', '🐙', '🦄', '🐸', '🚀', '🤖', '🦋'];
+  var AVATARS = ['daniel', '🐼', '🦁', '🐯', '🐙', '🦄', '🐸', '🚀', '🤖', '🦋'];
   var AREA = { Lengua: ['🔤', '#2563eb'], Historia: ['🏰', '#d97706'], 'Geografía': ['🗺️', '#16a34a'], Fe: ['✝️', '#7c3aed'], Finanzas: ['💰', '#0d9488'], Idioma: ['🗣️', '#db2777'] };
   var areaOf = function (a) { a = String(a || ''); var k = Object.keys(AREA).filter(function (x) { return a.indexOf(x) >= 0; })[0]; return AREA[k] || ['🌟', '#d97706']; };
   var $ = function (id) { return document.getElementById(id); };
@@ -19,10 +19,13 @@
     return n;
   }
   function hud() {
-    var lv = C.kidLevel(xp()), av = AVATARS[Number(lsGet('chanak_el_avatar', 0)) % AVATARS.length];
+    var lv = C.kidLevel(xp()), rawAv = AVATARS[Number(lsGet('chanak_el_avatar', 0)) % AVATARS.length];
+    var avHtml = rawAv === 'daniel'
+      ? '<img src="daniel-mascot.jpg" alt="Daniel · Chanak" class="kd-daniel-img">'
+      : rawAv;
     var name = (window.STATE && STATE.studentName) || T('Explorador', 'Explorer');
     var stars = Object.keys(U).reduce(function (n, k) { return n + C.starsOf(U[k].weighted); }, 0);
-    return '<div class="kd-hud"><button class="kd-avatar" onclick="ELKid.avatar()" aria-label="' + T('Cambiar personaje', 'Change character') + '">' + av + '</button><div class="kd-hud-main"><p class="kd-name">' + esc(name) + ' · ' + lv.level.icon + ' ' + T('Nivel', 'Level') + ' ' + (lv.index + 1) + ': ' + T(lv.level.es, lv.level.en) + '</p>' +
+    return '<div class="kd-hud"><button class="kd-avatar" onclick="ELKid.avatar()" aria-label="' + T('Cambiar personaje', 'Change character') + '">' + avHtml + '</button><div class="kd-hud-main"><p class="kd-name">' + esc(name) + ' · ' + lv.level.icon + ' ' + T('Nivel', 'Level') + ' ' + (lv.index + 1) + ': ' + T(lv.level.es, lv.level.en) + '</p>' +
       '<div class="kd-xp"><i style="width:' + lv.pct + '%"></i></div><p class="kd-sub">' + (lv.toNext ? T('Te faltan ' + lv.toNext + ' XP para subir de nivel', lv.toNext + ' XP to level up') : T('¡Nivel máximo! 🏆', 'Max level! 🏆')) + '</p></div><div class="kd-stats"><span title="' + T('Estrellas', 'Stars') + '">⭐ ' + stars + '</span><span title="XP">⚡ ' + xp() + '</span></div></div>';
   }
   K.avatar = function () { lsSet('chanak_el_avatar', String((Number(lsGet('chanak_el_avatar', 0)) + 1) % AVATARS.length)); K.paint(); };

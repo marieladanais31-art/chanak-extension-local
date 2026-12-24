@@ -136,6 +136,64 @@
         { n:'José María Morelos', e:'1810–1815 [POR CONFIRMAR]', img:null, d:'Líder histórico y escritor cívico.' },
       ],
     },
+    {
+      code:'US', flag:'🇺🇸', name:'Estados Unidos', sub:'Florida / Regiones', ok:true,
+      mapTitle:'Estados Unidos · Regiones y Florida', vb:'0 0 530 310',
+      regions:[
+        {id:'fl',name:'Florida (Sede Chanak)',short:'FL',fill:'#FCD34D',pts:'366,226 420,226 436,286 410,290 388,252 362,248',lx:402,ly:256,cap:'Tallahassee / St. Cloud',geo:'Península subtropical entre el Golfo y el Atlántico.',hist:'Historia de Florida, educación cívica y sede de Chanak International Academy.'},
+        {id:'se',name:'Sureste',short:'SE',fill:'#5EEAD4',pts:'302,162 414,158 420,226 306,226',lx:360,ly:194,cap:'Atlanta / Charleston',geo:'Apalaches del sur y llanura costera.',hist:'Herencia cívica y cultural del sur estadounidense.'},
+        {id:'ne',name:'Noreste',short:'NE',fill:'#38BDF8',pts:'388,58 478,44 468,128 386,136',lx:432,ly:94,cap:'Boston / Nueva York / D.C.',geo:'Costa atlántica norte.',hist:'Fundación constitucional y primeras instituciones.'},
+        {id:'mw',name:'Medio Oeste',short:'MW',fill:'#99F6E4',pts:'238,76 382,78 384,158 242,158',lx:312,ly:118,cap:'Chicago / Minneapolis',geo:'Grandes Lagos y praderas centrales.',hist:'Corazón agrícola e industrial.'},
+        {id:'sw',name:'Suroeste',short:'SW',fill:'#FDBA74',pts:'124,148 302,158 294,254 146,232',lx:214,ly:204,cap:'Austin / Phoenix',geo:'Desiertos, mesetas y frontera sur.',hist:'Fuerte encuentro entre cultura hispana y anglosajona.'},
+        {id:'w',name:'Oeste y Pacífico',short:'W',fill:'#7DD3FC',pts:'54,54 236,68 238,154 122,150 64,194',lx:144,ly:114,cap:'Los Ángeles / Seattle',geo:'Montañas Rocosas y costa del Pacífico.',hist:'Innovación tecnológica y diversidad cultural.'},
+      ],
+      people:[
+        { n:'George Washington', e:'1732–1799 [POR CONFIRMAR]', img:null, d:'Primer presidente y referente cívico estadounidense.' },
+        { n:'Harriet Tubman', e:'s. XIX [POR CONFIRMAR]', img:null, d:'Ejemplo histórico de valentía y servicio al prójimo.' },
+        { n:'Frederick Douglass', e:'s. XIX [POR CONFIRMAR]', img:null, d:'Orador, escritor y defensor de la dignidad humana.' },
+      ],
+    },
+    {
+      code:'DO', flag:'🇩🇴', name:'Rep. Dominicana', sub:'MINERD [POR CONFIRMAR]', ok:false,
+      mapTitle:'República Dominicana · Regiones', vb:'0 0 530 280',
+      regions:[
+        {id:'cib',name:'Cibao Norte y Central',short:'CIB',fill:'#5EEAD4',pts:'96,68 296,64 288,128 92,134',lx:192,ly:100,cap:'Santiago de los Caballeros',geo:'Valle del Cibao y Cordillera Central.',hist:'Cultura agrícola, música e historia.'},
+        {id:'oz',name:'Ozama / Santo Domingo',short:'SDQ',fill:'#FCD34D',pts:'252,130 338,128 332,196 244,192',lx:290,ly:162,cap:'Santo Domingo',geo:'Costa sur caribeña.',hist:'Primera ciudad fundada en América (Zona Colonial).'},
+        {id:'este',name:'Región Este',short:'EST',fill:'#38BDF8',pts:'340,122 448,136 436,204 334,196',lx:390,ly:162,cap:'La Romana / Higüey',geo:'Litoral atlántico y caribeño oriental.',hist:'Turismo sostenible y patrimonio.'},
+        {id:'sur',name:'Región Sur',short:'SUR',fill:'#99F6E4',pts:'92,136 248,134 242,224 118,228',lx:172,ly:180,cap:'Barahona / Azua',geo:'Sierra de Bahoruco y lago Enriquillo.',hist:'Biodiversidad única del Caribe.'},
+      ],
+      people:[
+        { n:'Juan Pablo Duarte', e:'s. XIX [POR CONFIRMAR]', img:null, d:'Padre de la Patria y defensor de la libertad dominicana.' },
+        { n:'Salomé Ureña', e:'s. XIX [POR CONFIRMAR]', img:null, d:'Poeta y educadora pionera.' },
+        { n:'Francisco del Rosario Sánchez', e:'s. XIX [POR CONFIRMAR]', img:null, d:'Líder clave en la independencia nacional.' },
+      ],
+    },
+    {
+      code:'PE', flag:'🇵🇪', name:'Perú', sub:'MINEDU [POR CONFIRMAR]', ok:false,
+      mapTitle:'Perú · Costa, Sierra y Selva', vb:'0 0 530 340',
+      regions:[
+        {id:'cn',name:'Costa Norte',short:'CN',fill:'#67E8F9',pts:'124,96 206,82 222,166 154,186',lx:176,ly:134,cap:'Trujillo / Piura',geo:'Desierto costero y valles fértiles.',hist:'Culturas Moche y Chimú.'},
+        {id:'cc',name:'Costa Centro (Lima)',short:'LIM',fill:'#FCD34D',pts:'156,188 228,168 258,246 196,262',lx:210,ly:216,cap:'Lima',geo:'Costa del Pacífico central.',hist:'Capital histórica del virreinato y república.'},
+        {id:'cs',name:'Costa Sur',short:'CS',fill:'#FDBA74',pts:'198,264 274,248 318,308 242,316',lx:260,ly:286,cap:'Arequipa / Ica',geo:'Valles volcánicos y desierto.',hist:'Arquitectura colonial y gastronomía.'},
+        {id:'sie',name:'Sierra Andina (Cusco)',short:'SIE',fill:'#5EEAD4',pts:'208,82 292,102 346,272 260,248 224,166',lx:274,ly:184,cap:'Cusco / Puno',geo:'Cordillera de los Andes y lago Titicaca.',hist:'Imperio inca y Machu Picchu.'},
+        {id:'sel',name:'Selva Amazónica',short:'SEL',fill:'#2DD4BF',pts:'238,38 394,88 386,256 312,216 274,102',lx:328,ly:136,cap:'Iquitos / Pucallpa',geo:'Amazonía peruana y ríos navegables.',hist:'Enorme biodiversidad y mayordomía.'},
+      ],
+      people:[
+        { n:'Inca Garcilaso de la Vega', e:'s. XVI–XVII [POR CONFIRMAR]', img:null, d:'Cronista y escritor puente entre dos culturas.' },
+        { n:'César Vallejo', e:'s. XX [POR CONFIRMAR]', img:null, d:'Uno de los poetas más influyentes en español.' },
+        { n:'María Parado de Bellido', e:'s. XIX [POR CONFIRMAR]', img:null, d:'Heroína de la independencia del Perú.' },
+      ],
+    },
+  ];
+
+  const SPHERES = [
+    { code:'AM1', name:'Familia', desc:'Honrar el hogar, los orígenes y la historia familiar dentro de la comunidad.' },
+    { code:'AM2', name:'Educación', desc:'Aprender la lengua, la lectura y el pensamiento crítico con excelencia.' },
+    { code:'AM3', name:'Economía', desc:'Comprender el trabajo, los recursos y la mayordomía en el propio país.' },
+    { code:'AM4', name:'Gobierno', desc:'Conocer la historia cívica, las leyes y el deber ciudadano responsable.' },
+    { code:'AM5', name:'Medios', desc:'Comunicar con verdad y claridad usando la lengua local de manera ética.' },
+    { code:'AM6', name:'Artes', desc:'Valorar la literatura, la música, la arquitectura y la cultura del territorio.' },
+    { code:'AM7', name:'Ciencia y Tecnología', desc:'Estudiar la geografía, la naturaleza y la innovación para servir al prójimo.' },
   ];
 
   const st = { c: 0, tab: 'map', reg: 9 };
@@ -194,6 +252,20 @@
               </div>
             </article>`).join('')}
         </div>`;
+    } else if (st.tab === 'why') {
+      body = `
+        <div class="atlas-why-banner">
+          <strong>¿Por qué es importante conocer la cultura local de donde vives?</strong><br>
+          En el modelo <strong>60 / 20 / 20</strong> de Chanak International Academy, <strong>Extensión Local (Bloque B · 20 %)</strong> existe porque Cristo mismo creció, aprendió y honró su propia cultura, lengua y comunidad (<em>Lucas 2:52 · NTV [REVISAR BIBLIA]</em>). Conocer la historia, la geografía y el idioma del país donde vivimos no es un «extra»: es <strong>mayordomía y amor al prójimo</strong>, para entender a nuestra comunidad y servirla con sabiduría en los <strong>7 Ámbitos de Influencia</strong>.
+        </div>
+        <div class="atlas-spheres">
+          ${SPHERES.map((s) => `
+            <div class="atlas-sphere">
+              <span class="am-code">${s.code} · Ámbito de Influencia</span>
+              <h5>${s.name}</h5>
+              <p>${s.desc}</p>
+            </div>`).join('')}
+        </div>`;
     } else {
       body = `
         <div class="atlas-rubric-grid">
@@ -237,6 +309,7 @@
         <div class="atlas-tabs">
           <button type="button" class="atlas-tab ${st.tab === 'map' ? 'active' : ''}" data-tab="map">🗺️ Mapa territorial completo</button>
           <button type="button" class="atlas-tab ${st.tab === 'people' ? 'active' : ''}" data-tab="people">🖼️ Retratos históricos</button>
+          <button type="button" class="atlas-tab ${st.tab === 'why' ? 'active' : ''}" data-tab="why">🧭 Por qué y 7 Ámbitos</button>
           <button type="button" class="atlas-tab ${st.tab === 'rubric' ? 'active' : ''}" data-tab="rubric">📏 Rúbrica 30 / 40 / 30</button>
         </div>
         ${body}
