@@ -343,14 +343,31 @@
     var rlabel = { es: 'España · LOMLOE', us: 'United States', pa: 'Panamá / Latinoamérica' };
     var tr = rows.map(function (x) { var r = x.r; return '<tr><td>' + esc(rlabel[r.route] || r.route) + '</td><td>' + esc(r.title || x.key) + '</td><td>' + r.k + '</td><td>' + r.e + '</td><td>' + r.l + '</td><td><b>' + r.weighted + '</b></td><td>' + (r.status === 'approved' ? 'Approved' : r.synced ? 'Pending review' : 'Local') + '</td></tr>'; }).join('');
     var reps = ((S.server && S.server.reports) || []).filter(function (r) { return r.quarter === q; });
-    var sheet = '<div class="ps-head"><div><b>Chanak International Academy</b><br><small>FLDOE #134620 · MSA Candidacy</small></div><div style="text-align:right"><b>Extensión Local (20 %) · Local Extension</b><br><small>Ficha de evaluación trimestral / Quarterly evaluation sheet</small></div></div>' +
+    var rubricDetail =
+      '<h4 style="margin:14px 0 6px;color:#0F2547;font-size:13px;">Rúbrica detallada de evaluación · Qué se evalúa, por qué y cómo lo sustenta el estudiante</h4>' +
+      '<table class="el-tbl">' +
+      '<tr><th style="width:20%">Criterio y peso</th><th style="width:30%">Qué se evalúa y por qué</th><th style="width:30%">Cómo lo sustenta el estudiante</th><th style="width:20%">Nivel (1–4) y puntaje</th></tr>' +
+      '<tr><td><b>1. Saber del territorio y la lengua</b><br><small>30 % (máx. 30 pts)</small></td>' +
+      '<td>Precisión histórica, geográfica y lingüística; vocabulario correcto del país y comprensión de fuentes o mapas. <i>Porque honramos nuestra tierra con verdad y rigor.</i></td>' +
+      '<td>Mapa anotado, línea de tiempo, cuestionario de dominio (5 preguntas) o glosario aplicado con datos precisos.</td>' +
+      '<td>☐ N1 Inicial (12 pts)<br>☐ N2 En progreso (18 pts)<br>☐ N3 Logrado (24 pts)<br>☐ N4 Ejemplar (30 pts)</td></tr>' +
+      '<tr><td><b>2. Oficio del entregable</b><br><small>40 % (máx. 40 pts)</small></td>' +
+      '<td>Calidad, orden, esfuerzo, fuentes citadas, originalidad y presentación del producto. <i>Porque el trabajo excelente honra a Dios y evita el copy-paste.</i></td>' +
+      '<td>Cuaderno u hojas físicas <b>escritas a mano</b> (foto o escaneo PDF legible) con estructura completa y fuentes citadas.</td>' +
+      '<td>☐ N1 Inicial (16 pts)<br>☐ N2 En progreso (24 pts)<br>☐ N3 Logrado (32 pts)<br>☐ N4 Ejemplar (40 pts)</td></tr>' +
+      '<tr><td><b>3. Raíz, comunidad y fe</b><br><small>30 % (máx. 30 pts)</small></td>' +
+      '<td>Conexión con su comunidad, los 7 Ámbitos de Influencia y cosmovisión bíblica (Hechos 17:26 · Mateo 5:14). <i>Porque somos luz allí donde Dios nos puso.</i></td>' +
+      '<td>Reflexión en 1.ª persona + acción concreta de servicio en un ámbito local. <i>Grados 7–12: mínimo 120 palabras (o defensa oral breve).</i></td>' +
+      '<td>☐ N1 Inicial (12 pts)<br>☐ N2 En progreso (18 pts)<br>☐ N3 Logrado (24 pts)<br>☐ N4 Ejemplar (30 pts)</td></tr>' +
+      '</table>';
+    var sheet = '<div class="ps-head"><div><b>Chanak International Academy</b><br><small>FLDOE #134620 · MSA-CESS Accredited</small></div><div style="text-align:right"><b>Extensión Local · Bloque B (20 %)</b><br><small>Ficha oficial de evaluación (mensual / trimestral)</small></div></div>' +
       '<table class="ps-meta"><tr><td>Estudiante / Student</td><td>' + esc(ST.studentName || '________________________') + '</td><td>ID SIS</td><td>' + esc(ST.studentId ? String(ST.studentId).slice(0, 8) : '________') + '</td></tr>' +
-      '<tr><td>Año escolar / School year</td><td>' + esc(ST.schoolYear || '2026-2027') + '</td><td>Trimestre / Quarter</td><td>' + q + '</td></tr>' +
-      '<tr><td>Modalidad / Mode</td><td colspan="3">' + (S.mode === 'dual' ? 'B · Dual Diploma / colegio local' : 'A · Homeschool guiado / Guided Homeschool') + '</td></tr></table>' +
-      '<table class="el-tbl"><tr><th>Ruta / Route</th><th>Unidad / Unit</th><th>Conocimiento<br>Knowledge /30</th><th>Ejecución<br>Execution /40</th><th>Conexión local y fe<br>Local &amp; faith /30</th><th>Total /100</th><th>Estado / Status</th></tr>' + (tr || '<tr><td colspan="7" style="text-align:center">— Sin unidades evaluadas / No assessed units —</td></tr>') + '</table>' +
-      '<p class="ps-sum"><b>Promedio del trimestre / Quarter average:</b> ' + (g[q].grade != null ? g[q].grade + ' / 100 (' + C.letter(g[q].grade) + ')' : '—') + ' · <b>Mastery ≥ ' + C.MASTERY + '</b> · Este promedio es el 20 % del modelo 60/20/20 / This average is the 20% of the 60/20/20 model.</p>' +
-      (S.mode === 'dual' ? '<p class="ps-sum"><b>Boletines del colegio / School report cards:</b> ' + (reps.length ? reps.map(function (r) { return esc(r.school_name || '—') + (r.school_grade != null ? ' (' + esc(r.school_grade) + '/100)' : '') + ' — ' + esc(r.file_name || ''); }).join('; ') : 'ninguno recibido / none received') + '</p>' : '') +
-      '<p class="ps-note">Rúbrica Chanak: Conocimiento 30 % · Ejecución 40 % · Conexión local y fe 30 %. Niveles 1–4 (4 = excelente). Las notas «Pending review» no son oficiales hasta su aprobación en el SIS. / Chanak rubric: Knowledge 30% · Execution 40% · Local connection &amp; faith 30%. Levels 1–4 (4 = excellent). “Pending review” grades are not official until approved in the SIS.</p>' +
+      '<tr><td>Año escolar / School year</td><td>' + esc(ST.schoolYear || '2026-2027') + '</td><td>Trimestre / Quarter</td><td>' + q + '</td></tr></table>' +
+      '<table class="el-tbl"><tr><th>Ruta / Route</th><th>Unidad / Unit</th><th>Saber territorio<br>/30</th><th>Oficio entregable<br>/40</th><th>Raíz, com. y fe<br>/30</th><th>Total /100</th><th>Estado / Status</th></tr>' + (tr || '<tr><td colspan="7" style="text-align:center">— Aún no hay unidades calificadas en ' + q + ' / No assessed units yet —</td></tr>') + '</table>' +
+      rubricDetail +
+      '<p class="ps-sum"><b>Promedio del trimestre / Quarter average:</b> ' + (g[q].grade != null ? g[q].grade + ' / 100 (' + C.letter(g[q].grade) + ')' : '—') + ' · <b>Dominio (Mastery) ≥ ' + C.MASTERY + ' %</b> (si es &lt; 80 %, segunda oportunidad con retroalimentación). Este bloque representa el 20 % del modelo 60/20/20.</p>' +
+      (reps.length ? '<p class="ps-sum"><b>Boletín oficial adjunto (respaldo aparte, no sustituye la rúbrica 30/40/30):</b> ' + reps.map(function (r) { return esc(r.school_name || '—') + (r.school_grade != null ? ' (' + esc(r.school_grade) + '/100)' : '') + ' — ' + esc(r.file_name || ''); }).join('; ') + '</p>' : '') +
+      '<p class="ps-note">Evaluación interna unificada de Extensión Local: <b>30 / 40 / 30</b>. Las notas «Pending review» no son oficiales hasta su aprobación en el SIS. · <i>Chanak International Academy · FLDOE #134620 · MSA-CESS Accredited.</i></p>' +
       '<div class="ps-sign"><div>Estudiante / Student<hr></div><div>Supervisor o padre / Supervisor or parent<hr></div><div>Coordinación académica / Academic coordination<hr></div></div><p class="ps-foot">Fecha / Date: ____ / ____ / ________</p>';
     $('print-sheet').innerHTML = sheet;
     $('view-sheet').innerHTML = '<div class="wrap"><button class="back" onclick="showView(\'home\')">' + T('← Volver al inicio', '← Back to home') + '</button><div class="page-head"><h2>' + T('Ficha de evaluación trimestral', 'Quarterly evaluation sheet') + '</h2><p>' + T('Formato formal para auditorías académicas. Elige el trimestre e imprime o guarda en PDF.', 'Formal format for academic audits. Choose the quarter and print or save as PDF.') + '</p></div>' +
