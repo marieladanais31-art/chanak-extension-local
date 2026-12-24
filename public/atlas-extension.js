@@ -57,13 +57,13 @@
       code:'PA', flag:'🇵🇦', name:'Panamá', sub:'MEDUCA · 13 territorios', ok:true,
       mapTitle:'Panamá · 10 Provincias + 3 Comarcas', vb:'0 0 530 300', regions:PANAMA_REGIONS,
       people:[
-        { n:'Justo Arosemena', e:'s. XIX [POR CONFIRMAR]', img:'portraits/arosemena.jpg', d:'Jurista y pensador clave en la identidad y autonomía panameña.' },
-        { n:'Reina Torres de Araúz', e:'s. XX [POR CONFIRMAR]', img:'portraits/torres.jpg', d:'Antropóloga pionera en la protección del patrimonio cultural.' },
-        { n:'Vasco Núñez de Balboa', e:'1513 [POR CONFIRMAR]', img:'portraits/balboa.jpg', d:'Explorador histórico asociado al avistamiento del Mar del Sur.' },
+        { n:'Justo Arosemena', e:'s. XIX', img:'portraits/arosemena.jpg', d:'Jurista y pensador clave en la identidad y autonomía panameña.' },
+        { n:'Reina Torres de Araúz', e:'s. XX', img:'portraits/torres.jpg', d:'Antropóloga pionera en la protección del patrimonio cultural.' },
+        { n:'Vasco Núñez de Balboa', e:'1513', img:'portraits/balboa.jpg', d:'Explorador histórico asociado al avistamiento del Mar del Sur.' },
       ],
     },
     {
-      code:'HN', flag:'🇭🇳', name:'Honduras', sub:'SE [POR CONFIRMAR]', ok:false,
+      code:'HN', flag:'🇭🇳', name:'Honduras', sub:'SE', ok:false,
       mapTitle:'Honduras · Regiones y departamentos', vb:'0 0 530 300',
       regions:[
         {id:'cop',name:'Copán y Occidente',short:'COP',fill:'#5EEAD4',pts:'44,122 122,110 132,196 58,184',lx:88,ly:156,cap:'Santa Rosa de Copán',geo:'Montañas occidentales y parque maya.',hist:'Ruinas de Copán y escritura jeroglífica.'},
@@ -76,13 +76,13 @@
         {id:'sur',name:'Valle y Choluteca',short:'SUR',fill:'#FDBA74',pts:'142,228 244,230 228,274 156,268',lx:192,ly:250,cap:'Choluteca',geo:'Golfo de Fonseca en el Pacífico.',hist:'Comercio del sur y patrimonio.'},
       ],
       people:[
-        { n:'Lempira', e:'s. XVI [POR CONFIRMAR]', img:null, d:'Líder histórico símbolo de valentía.' },
-        { n:'Ramón Rosa', e:'s. XIX [POR CONFIRMAR]', img:null, d:'Educador clave en la reforma educativa hondureña.' },
-        { n:'Visitación Padilla', e:'s. XX [POR CONFIRMAR]', img:null, d:'Maestra y referente cívico.' },
+        { n:'Lempira', e:'s. XVI', img:null, d:'Líder histórico símbolo de valentía.' },
+        { n:'Ramón Rosa', e:'s. XIX', img:null, d:'Educador clave en la reforma educativa hondureña.' },
+        { n:'Visitación Padilla', e:'s. XX', img:null, d:'Maestra y referente cívico.' },
       ],
     },
     {
-      code:'CO', flag:'🇨🇴', name:'Colombia', sub:'MEN [POR CONFIRMAR]', ok:false,
+      code:'CO', flag:'🇨🇴', name:'Colombia', sub:'MEN', ok:false,
       mapTitle:'Colombia · 6 Regiones Naturales', vb:'0 0 530 330',
       regions:[
         {id:'ins',name:'Región Insular (San Andrés)',short:'INS',fill:'#67E8F9',pts:'86,44 162,44 162,76 86,76',lx:124,ly:63,cap:'San Andrés',geo:'Archipiélago caribeño.',hist:'Herencia raizal y bilingüe.'},
@@ -93,13 +93,13 @@
         {id:'ama',name:'Región Amazonía',short:'AMA',fill:'#2DD4BF',pts:'212,244 416,214 388,298 258,312',lx:314,ly:268,cap:'Leticia',geo:'Selva tropical del sur.',hist:'Mayordomía del pulmón verde.'},
       ],
       people:[
-        { n:'Policarpa Salavarrieta', e:'s. XIX [POR CONFIRMAR]', img:null, d:'Heroína de la independencia.' },
-        { n:'José Celestino Mutis', e:'s. XVIII [POR CONFIRMAR]', img:null, d:'Director de la Real Expedición Botánica.' },
-        { n:'Rafael Pombo', e:'s. XIX [POR CONFIRMAR]', img:null, d:'Poeta clásico de fábulas en español.' },
+        { n:'Policarpa Salavarrieta', e:'s. XIX', img:null, d:'Heroína de la independencia.' },
+        { n:'José Celestino Mutis', e:'s. XVIII', img:null, d:'Director de la Real Expedición Botánica.' },
+        { n:'Rafael Pombo', e:'s. XIX', img:null, d:'Poeta clásico de fábulas en español.' },
       ],
     },
     {
-      code:'GT', flag:'🇬🇹', name:'Guatemala', sub:'MINEDUC [POR CONFIRMAR]', ok:false,
+      code:'GT', flag:'🇬🇹', name:'Guatemala', sub:'MINEDUC', ok:false,
       mapTitle:'Guatemala · 8 Regiones Oficiales', vb:'0 0 530 330',
       regions:[
         {id:'pet',name:'Región VIII · Petén',short:'PET',fill:'#2DD4BF',pts:'206,36 336,36 340,148 202,146',lx:272,ly:94,cap:'Flores / Tikal',geo:'Selva tropical del norte.',hist:'Antiguas ciudades mayas como Tikal.'},
@@ -112,13 +112,13 @@
         {id:'sori',name:'Región IV · Suroriente',short:'SORI',fill:'#BAE6FD',pts:'284,216 378,220 356,286 286,282',lx:328,ly:252,cap:'Jutiapa / Jalapa',geo:'Valles y frontera suroriental.',hist:'Rutas comerciales centroamericanas.'},
       ],
       people:[
-        { n:'Rafael Landívar', e:'s. XVIII [POR CONFIRMAR]', img:null, d:'Poeta guatemalteco que celebró su tierra.' },
-        { n:'Dolores Bedoya', e:'1821 [POR CONFIRMAR]', img:null, d:'Memoria histórica de independencia.' },
-        { n:'Tecún Umán', e:'s. XVI [POR CONFIRMAR]', img:null, d:'Figura emblemática histórica.' },
+        { n:'Rafael Landívar', e:'s. XVIII', img:null, d:'Poeta guatemalteco que celebró su tierra.' },
+        { n:'Dolores Bedoya', e:'1821', img:null, d:'Memoria histórica de independencia.' },
+        { n:'Tecún Umán', e:'s. XVI', img:null, d:'Figura emblemática histórica.' },
       ],
     },
     {
-      code:'MX', flag:'🇲🇽', name:'México', sub:'SEP [POR CONFIRMAR]', ok:false,
+      code:'MX', flag:'🇲🇽', name:'México', sub:'SEP', ok:false,
       mapTitle:'México · 8 Regiones', vb:'0 0 530 330',
       regions:[
         {id:'no',name:'Noroeste',short:'NO',fill:'#7DD3FC',pts:'34,54 172,58 176,142 82,168 48,112',lx:112,ly:106,cap:'Hermosillo / Tijuana',geo:'Desierto de Sonora y Mar de Cortés.',hist:'Rutas misionales y desarrollo agrícola.'},
@@ -131,9 +131,9 @@
         {id:'yuc',name:'Península de Yucatán',short:'YUC',fill:'#38BDF8',pts:'382,216 488,188 494,252 406,272',lx:442,ly:230,cap:'Mérida / Campeche',geo:'Suelo calizo, cenotes y Caribe.',hist:'Civilización maya y patrimonio mundial.'},
       ],
       people:[
-        { n:'Sor Juana Inés de la Cruz', e:'s. XVII [POR CONFIRMAR]', img:null, d:'Cumbre de la literatura en lengua española.' },
-        { n:'Benito Juárez', e:'s. XIX [POR CONFIRMAR]', img:null, d:'Figura central del México institucional.' },
-        { n:'José María Morelos', e:'1810–1815 [POR CONFIRMAR]', img:null, d:'Líder histórico y escritor cívico.' },
+        { n:'Sor Juana Inés de la Cruz', e:'s. XVII', img:null, d:'Cumbre de la literatura en lengua española.' },
+        { n:'Benito Juárez', e:'s. XIX', img:null, d:'Figura central del México institucional.' },
+        { n:'José María Morelos', e:'1810–1815', img:null, d:'Líder histórico y escritor cívico.' },
       ],
     },
     {
@@ -148,13 +148,13 @@
         {id:'w',name:'Oeste y Pacífico',short:'W',fill:'#7DD3FC',pts:'54,54 236,68 238,154 122,150 64,194',lx:144,ly:114,cap:'Los Ángeles / Seattle',geo:'Montañas Rocosas y costa del Pacífico.',hist:'Innovación tecnológica y diversidad cultural.'},
       ],
       people:[
-        { n:'George Washington', e:'1732–1799 [POR CONFIRMAR]', img:null, d:'Primer presidente y referente cívico estadounidense.' },
-        { n:'Harriet Tubman', e:'s. XIX [POR CONFIRMAR]', img:null, d:'Ejemplo histórico de valentía y servicio al prójimo.' },
-        { n:'Frederick Douglass', e:'s. XIX [POR CONFIRMAR]', img:null, d:'Orador, escritor y defensor de la dignidad humana.' },
+        { n:'George Washington', e:'1732–1799', img:null, d:'Primer presidente y referente cívico estadounidense.' },
+        { n:'Harriet Tubman', e:'s. XIX', img:null, d:'Ejemplo histórico de valentía y servicio al prójimo.' },
+        { n:'Frederick Douglass', e:'s. XIX', img:null, d:'Orador, escritor y defensor de la dignidad humana.' },
       ],
     },
     {
-      code:'DO', flag:'🇩🇴', name:'Rep. Dominicana', sub:'MINERD [POR CONFIRMAR]', ok:false,
+      code:'DO', flag:'🇩🇴', name:'Rep. Dominicana', sub:'MINERD', ok:false,
       mapTitle:'República Dominicana · Regiones', vb:'0 0 530 280',
       regions:[
         {id:'cib',name:'Cibao Norte y Central',short:'CIB',fill:'#5EEAD4',pts:'96,68 296,64 288,128 92,134',lx:192,ly:100,cap:'Santiago de los Caballeros',geo:'Valle del Cibao y Cordillera Central.',hist:'Cultura agrícola, música e historia.'},
@@ -163,13 +163,13 @@
         {id:'sur',name:'Región Sur',short:'SUR',fill:'#99F6E4',pts:'92,136 248,134 242,224 118,228',lx:172,ly:180,cap:'Barahona / Azua',geo:'Sierra de Bahoruco y lago Enriquillo.',hist:'Biodiversidad única del Caribe.'},
       ],
       people:[
-        { n:'Juan Pablo Duarte', e:'s. XIX [POR CONFIRMAR]', img:null, d:'Padre de la Patria y defensor de la libertad dominicana.' },
-        { n:'Salomé Ureña', e:'s. XIX [POR CONFIRMAR]', img:null, d:'Poeta y educadora pionera.' },
-        { n:'Francisco del Rosario Sánchez', e:'s. XIX [POR CONFIRMAR]', img:null, d:'Líder clave en la independencia nacional.' },
+        { n:'Juan Pablo Duarte', e:'s. XIX', img:null, d:'Padre de la Patria y defensor de la libertad dominicana.' },
+        { n:'Salomé Ureña', e:'s. XIX', img:null, d:'Poeta y educadora pionera.' },
+        { n:'Francisco del Rosario Sánchez', e:'s. XIX', img:null, d:'Líder clave en la independencia nacional.' },
       ],
     },
     {
-      code:'PE', flag:'🇵🇪', name:'Perú', sub:'MINEDU [POR CONFIRMAR]', ok:false,
+      code:'PE', flag:'🇵🇪', name:'Perú', sub:'MINEDU', ok:false,
       mapTitle:'Perú · Costa, Sierra y Selva', vb:'0 0 530 340',
       regions:[
         {id:'cn',name:'Costa Norte',short:'CN',fill:'#67E8F9',pts:'124,96 206,82 222,166 154,186',lx:176,ly:134,cap:'Trujillo / Piura',geo:'Desierto costero y valles fértiles.',hist:'Culturas Moche y Chimú.'},
@@ -179,9 +179,9 @@
         {id:'sel',name:'Selva Amazónica',short:'SEL',fill:'#2DD4BF',pts:'238,38 394,88 386,256 312,216 274,102',lx:328,ly:136,cap:'Iquitos / Pucallpa',geo:'Amazonía peruana y ríos navegables.',hist:'Enorme biodiversidad y mayordomía.'},
       ],
       people:[
-        { n:'Inca Garcilaso de la Vega', e:'s. XVI–XVII [POR CONFIRMAR]', img:null, d:'Cronista y escritor puente entre dos culturas.' },
-        { n:'César Vallejo', e:'s. XX [POR CONFIRMAR]', img:null, d:'Uno de los poetas más influyentes en español.' },
-        { n:'María Parado de Bellido', e:'s. XIX [POR CONFIRMAR]', img:null, d:'Heroína de la independencia del Perú.' },
+        { n:'Inca Garcilaso de la Vega', e:'s. XVI–XVII', img:null, d:'Cronista y escritor puente entre dos culturas.' },
+        { n:'César Vallejo', e:'s. XX', img:null, d:'Uno de los poetas más influyentes en español.' },
+        { n:'María Parado de Bellido', e:'s. XIX', img:null, d:'Heroína de la independencia del Perú.' },
       ],
     },
   ];
@@ -301,7 +301,7 @@
           <div class="atlas-rcard">
             <span class="atlas-rweight">30 %</span>
             <h4>Raíz, comunidad y fe</h4>
-            <p>Conexión con su comunidad, sus raíces y la cosmovisión bíblica (Daniel + Lucas 2:52 · NTV / KJV [REVISAR BIBLIA]).</p>
+            <p>Conexión con su comunidad, sus raíces y la cosmovisión bíblica (Daniel + Lucas 2:52 · NTV / KJV).</p>
           </div>
         </div>
         <p style="font-size:12px;color:#526071;margin:12px 0 0;">Nota: <strong>Life Skills</strong> es otro bloque distinto (Bloque C · 20 %), con su propia evaluación. Aquí en <strong>Extensión Local (Bloque B · 20 %)</strong> siempre rige <strong>30 / 40 / 30</strong>.</p>`;
