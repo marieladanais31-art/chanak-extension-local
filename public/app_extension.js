@@ -378,8 +378,14 @@
     var qMonths = { Q1: ['Oct', 'Nov', 'Dic'], Q2: ['Feb', 'Mar', 'Abr'], Q3: ['May', 'Jun', 'Jul'] }[q] || ['Oct', 'Nov', 'Dic'];
     var monthBar = '<div class="rt-row" style="margin-top:8px"><button class="rt-seg ' + (selMonth === 'ALL' ? 'on' : '') + '" onclick="elSheetM(\'ALL\')">' + T('Todo ' + q, 'All ' + q) + '</button>' + qMonths.map(function (m) { return '<button class="rt-seg ' + (selMonth === m ? 'on' : '') + '" onclick="elSheetM(\'' + m + '\')">' + m + '</button>'; }).join('') + '</div>';
     $('print-sheet').innerHTML = sheet;
+    var gidMap = { 1: 'p1', 2: 'p2', 3: 'p3', 4: 'p4', 5: 'p5', 6: 'p6', 7: 'eso1', 8: 'eso2', 9: 'eso3', 10: 'eso4', 11: 'bach1', 12: 'bach2' };
+    var gPdfKey = gidMap[S.grade] || null;
+    var gPdfUrl = gPdfKey && C.guideUrl ? C.guideUrl(gPdfKey) : null;
+    var gPdfBtn = gPdfUrl
+      ? '<a class="btn ghost" href="' + gPdfUrl + '" target="_blank" rel="noopener noreferrer">📄 ' + T('Descargar PDF del grado', 'Download grade PDF') + '</a>'
+      : '';
     $('view-sheet').innerHTML = '<div class="wrap"><button class="back" onclick="showView(\'home\')">' + T('← Volver al inicio', '← Back to home') + '</button><div class="page-head"><h2>' + T('Ficha de evaluación mensual', 'Monthly evaluation sheet') + '</h2><p>' + T('Cada mes se entrega un trabajo manuscrito. Elige el trimestre o mes y descarga la ficha física en PDF/A4.', 'Each month includes a handwritten deliverable. Choose the term or month and download the printable A4 PDF sheet.') + '</p></div>' +
-      '<div class="rt-row">' + C.QUARTERS.map(function (x) { return '<button class="rt-seg ' + (q === x ? 'on' : '') + '" onclick="elSheetQ(\'' + x + '\')">' + x + '</button>'; }).join('') + '<button class="btn primary" onclick="window.print()">📥 ' + T('Descargar ficha física (PDF / A4)', 'Download printable sheet (PDF / A4)') + '</button><a class="btn ghost" href="https://chanak-lms-portal.vercel.app/" target="_blank" rel="noopener noreferrer">🔗 ' + T('Ir al portal LMS', 'Open LMS Portal') + '</a></div>' +
+      '<div class="rt-row">' + C.QUARTERS.map(function (x) { return '<button class="rt-seg ' + (q === x ? 'on' : '') + '" onclick="elSheetQ(\'' + x + '\')">' + x + '</button>'; }).join('') + '<button class="btn primary" onclick="window.print()">📥 ' + T('Descargar ficha física (PDF / A4)', 'Download printable sheet (PDF / A4)') + '</button>' + gPdfBtn + '</div>' +
       monthBar +
       '<div class="ps-preview">' + sheet + '</div></div>';
   }
