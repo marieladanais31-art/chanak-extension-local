@@ -255,8 +255,8 @@
     } else if (st.tab === 'why') {
       body = `
         <div class="atlas-why-banner">
-          <strong>¿Por qué es importante conocer la cultura local de donde vives?</strong><br>
-          En el modelo <strong>60 / 20 / 20</strong> de Chanak International Academy, <strong>Extensión Local (Bloque B · 20 %)</strong> existe porque Cristo mismo creció, aprendió y honró su propia cultura, lengua y comunidad (<em>Lucas 2:52 · NTV [REVISAR BIBLIA]</em>). Conocer la historia, la geografía y el idioma del país donde vivimos no es un «extra»: es <strong>mayordomía y amor al prójimo</strong>, para entender a nuestra comunidad y servirla con sabiduría en los <strong>7 Ámbitos de Influencia</strong>.
+          <strong>¿Por qué estudiamos nuestra cultura local? (Daniel en Babilonia + Lucas 2:52)</strong><br>
+          En <strong>Chanak</strong> usamos la historia de <strong>Daniel en Babilonia</strong> — la misma de <em>Life Skills</em> — porque fue un joven que vivió en una cultura exigente, la respetó y destacó con excelencia, <strong>pero nunca olvidó sus raíces ni su fe</strong> (<em>Daniel 1:8, 1:17 [REVISAR BIBLIA]</em>). Y junto a él miramos a <strong>Jesús</strong>, quien creció honrando su propia lengua, historia y comunidad (<em>Lucas 2:52 · NTV [REVISAR BIBLIA]</em>). Por eso <strong>Extensión Local (Bloque B · 20 %)</strong> no es un «extra»: es aprender a amar y servir nuestro país con propósito en los <strong>7 Ámbitos de Influencia</strong>.
         </div>
         <div class="atlas-spheres">
           ${SPHERES.map((s) => `
@@ -268,6 +268,10 @@
         </div>`;
     } else {
       body = `
+        <div class="atlas-why-banner" style="background:linear-gradient(135deg,#E3F4F1 0%,#F0FDFA 100%);border-color:#0F766E;border-left-color:#0B5B55;color:#0F2928;">
+          <strong>Una sola evaluación oficial para Extensión Local: Rúbrica 30 / 40 / 30</strong><br>
+          No hay dos notas separadas. Toda unidad se califica con esta única rúbrica (dominio <strong>≥ 80 %</strong>; si es menor, segunda oportunidad con retroalimentación). Si el estudiante además asiste a un colegio local, su boletín oficial solo se archiva como respaldo aparte — <strong>no cambia ni sustituye</strong> esta evaluación.
+        </div>
         <div class="atlas-rubric-grid">
           <div class="atlas-rcard">
             <span class="atlas-rweight">30 %</span>
@@ -282,9 +286,10 @@
           <div class="atlas-rcard">
             <span class="atlas-rweight">30 %</span>
             <h4>Raíz, comunidad y fe</h4>
-            <p>Conexión con su comunidad y cosmovisión bíblica (Lucas 2:52 · NTV / KJV [REVISAR BIBLIA]). Dominio ≥ 80 %.</p>
+            <p>Conexión con su comunidad, sus raíces y la cosmovisión bíblica (Daniel + Lucas 2:52 · NTV / KJV [REVISAR BIBLIA]).</p>
           </div>
-        </div>`;
+        </div>
+        <p style="font-size:12px;color:#526071;margin:12px 0 0;">Nota: <strong>Life Skills</strong> es otro bloque distinto (Bloque C · 20 %), con su propia evaluación. Aquí en <strong>Extensión Local (Bloque B · 20 %)</strong> siempre rige <strong>30 / 40 / 30</strong>.</p>`;
     }
 
     mount.innerHTML = `
