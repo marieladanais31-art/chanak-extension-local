@@ -196,7 +196,7 @@
     { code:'AM7', name:'Ciencia y Tecnología', desc:'Estudiar la geografía, la naturaleza y la innovación para servir al prójimo.' },
   ];
 
-  const st = { c: 0, tab: 'map', reg: 9 };
+  const st = { c: 0, tab: 'map', reg: 9, lang: 'es' };
 
   function render() {
     const mount = document.getElementById('atlas-panel');
@@ -253,10 +253,25 @@
             </article>`).join('')}
         </div>`;
     } else if (st.tab === 'why') {
+      const en = st.lang === 'en';
       body = `
         <div class="atlas-why-banner">
-          <strong>¿Por qué estudiamos nuestra cultura local? (Daniel en Babilonia + Lucas 2:52)</strong><br>
-          En <strong>Chanak</strong> usamos la historia de <strong>Daniel en Babilonia</strong> — la misma de <em>Life Skills</em> — porque fue un joven que vivió en una cultura exigente, la respetó y destacó con excelencia, <strong>pero nunca olvidó sus raíces ni su fe</strong> (<em>Daniel 1:8, 1:17 [REVISAR BIBLIA]</em>). Y junto a él miramos a <strong>Jesús</strong>, quien creció honrando su propia lengua, historia y comunidad (<em>Lucas 2:52 · NTV [REVISAR BIBLIA]</em>). Por eso <strong>Extensión Local (Bloque B · 20 %)</strong> no es un «extra»: es aprender a amar y servir nuestro país con propósito en los <strong>7 Ámbitos de Influencia</strong>.
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
+            <strong style="font-size:16px;">${en ? 'Your country, your sphere of influence' : 'Tu país, tu ámbito de influencia'}</strong>
+            <div style="display:inline-flex;gap:4px;background:rgba(255,255,255,0.85);padding:3px;border-radius:999px;border:1px solid #F59E0B;">
+              <button type="button" data-alang="es" style="border:0;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;cursor:pointer;background:${!en ? '#B45309' : 'transparent'};color:${!en ? '#fff' : '#78350F'};">ES</button>
+              <button type="button" data-alang="en" style="border:0;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:800;cursor:pointer;background:${en ? '#B45309' : 'transparent'};color:${en ? '#fff' : '#78350F'};">EN</button>
+            </div>
+          </div>
+          ${en ? `
+            <p style="margin:0 0 8px;">God placed us in a specific place and time (<em>Acts 17:26</em>). This unit invites you to look at your country's history, culture and society as a servant: where does it need light, truth and service?</p>
+            <p style="margin:0 0 8px;">The seven spheres (family, education, economy, government, media, arts, and science and technology) are the places where a society is shaped. In each assignment you will choose one, study it in your country and propose a concrete action by which you could serve there.</p>
+            <p style="margin:0;">Jesus said, “Ye are the light of the world” (<em>Matthew 5:14</em>). A light is not hidden: it is set where it is needed.</p>
+          ` : `
+            <p style="margin:0 0 8px;">Dios nos puso en un lugar y en un tiempo concretos (<em>Hechos 17:26</em>). Esta unidad te invita a mirar la historia, la cultura y la sociedad de tu país con ojos de siervo: ¿dónde necesita luz, verdad y servicio?</p>
+            <p style="margin:0 0 8px;">Los siete ámbitos (familia, educación, economía, gobierno, medios, artes, y ciencia y tecnología) son los espacios donde una sociedad se forma. En cada trabajo elegirás uno, lo estudiarás en tu país y propondrás una acción concreta con la que tú podrías servir en él.</p>
+            <p style="margin:0;">Jesús dijo: «Vosotros sois la luz del mundo» (<em>Mateo 5:14</em>). La luz no se esconde: se pone donde hace falta.</p>
+          `}
         </div>
         <div class="atlas-spheres">
           ${SPHERES.map((s) => `
@@ -328,6 +343,9 @@
     });
     mount.querySelectorAll('[data-r]').forEach((el) => {
       el.onclick = () => { st.reg = Number(el.dataset.r); render(); };
+    });
+    mount.querySelectorAll('[data-alang]').forEach((b) => {
+      b.onclick = () => { st.lang = b.dataset.alang; render(); };
     });
   }
 
